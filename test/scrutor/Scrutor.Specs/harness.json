@@ -1,0 +1,18 @@
+{
+  "repoId": "scrutor",
+  "repoName": "Scrutor",
+  "implementationPathSegments": [
+    "repos",
+    "scrutor",
+    "src",
+    "Scrutor"
+  ],
+  "readmeExampleClasses": {
+    "examples": [
+      "ScanningTests"
+    ],
+    "decoration": [
+      "DecorationTests"
+    ]
+  }
+}

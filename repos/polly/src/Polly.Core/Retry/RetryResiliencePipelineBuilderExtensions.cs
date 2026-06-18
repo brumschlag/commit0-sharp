@@ -1,0 +1,42 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
+using Polly.Retry;
+
+namespace Polly;
+/// <summary>
+/// Extensions for adding retries to <see cref = "ResiliencePipelineBuilder"/>.
+/// </summary>
+public static class RetryResiliencePipelineBuilderExtensions
+{
+    /// <summary>
+    /// Adds a retry to the builder.
+    /// </summary>
+    /// <param name = "builder">The builder instance.</param>
+    /// <param name = "options">The retry options.</param>
+    /// <returns>The builder instance with the retry strategy added.</returns>
+    /// <exception cref = "ArgumentNullException">Thrown when <paramref name = "builder"/> or <paramref name = "options"/> is <see langword="null"/>.</exception>
+    /// <exception cref = "ValidationException">Thrown when <paramref name = "options"/> are invalid.</exception>
+    [UnconditionalSuppressMessage("Trimming", "IL2026:Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code", Justification = "All options members preserved.")]
+    [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(RetryStrategyOptions))]
+    public static ResiliencePipelineBuilder AddRetry(this ResiliencePipelineBuilder builder, RetryStrategyOptions options)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    /// <summary>
+    /// Adds a retry to the builder.
+    /// </summary>
+    /// <typeparam name = "TResult">The type of result the retry handles.</typeparam>
+    /// <param name = "builder">The builder instance.</param>
+    /// <param name = "options">The retry options.</param>
+    /// <returns>The builder instance with the retry added.</returns>
+    /// <exception cref = "ArgumentNullException">Thrown when <paramref name = "builder"/> or <paramref name = "options"/> is <see langword="null"/>.</exception>
+    /// <exception cref = "ValidationException">Thrown when <paramref name = "options"/> are invalid.</exception>
+    [UnconditionalSuppressMessage("Trimming", "IL2026:Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code", Justification = "All options members preserved.")]
+    public static ResiliencePipelineBuilder<TResult> AddRetry<
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
+    TResult>(this ResiliencePipelineBuilder<TResult> builder, RetryStrategyOptions<TResult> options)
+    {
+        throw new System.NotImplementedException();
+    }
+}

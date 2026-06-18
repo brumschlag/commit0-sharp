@@ -1,0 +1,21 @@
+{
+  "repoId": "polly",
+  "repoName": "Polly",
+  "implementationPathSegments": [
+    "repos",
+    "polly",
+    "src",
+    "Polly.Core"
+  ],
+  "readmeExampleClasses": {
+    "retry": [
+      "ResiliencePipelineBuilderTests"
+    ],
+    "circuit-breaker": [
+      "ResiliencePipelineBuilderTests"
+    ],
+    "fallback": [
+      "ResiliencePipelineBuilderTests"
+    ]
+  }
+}

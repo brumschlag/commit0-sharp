@@ -1,0 +1,19 @@
+{
+  "repoId": "mediatr",
+  "repoName": "MediatR",
+  "implementationPathSegments": [
+    "repos",
+    "mediatr",
+    "src",
+    "MediatR"
+  ],
+  "readmeExampleClasses": {
+    "examples": [
+      "SendTests",
+      "PublishTests"
+    ],
+    "pipeline": [
+      "PipelineTests"
+    ]
+  }
+}

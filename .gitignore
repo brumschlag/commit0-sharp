@@ -1,0 +1,22 @@
+# Local oracle path override (see oracle.path.example)
+oracle.path
+
+# Local oracle checkout inside repo (optional)
+reference/
+
+# Build outputs
+**/bin/
+**/obj/
+repos/**/artifacts/
+
+# IDE / OS
+.vs/
+*.user
+*.suo
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tool build (covered by **/bin above; explicit for clarity)
+tools/**/bin/
+tools/**/obj/

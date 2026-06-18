@@ -1,0 +1,7 @@
+# Copy to oracle.path and adjust if needed.
+# Relative paths are resolved from the commit0-sharp repo root.
+#
+# Default when this file is absent: ../commit0-sharp-oracle
+# Override with env var: COMMIT0_SHARP_ORACLE=/absolute/path/to/oracle
+
+../commit0-sharp-oracle

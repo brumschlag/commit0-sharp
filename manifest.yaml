@@ -1,0 +1,115 @@
+oracle_dir: ../commit0-sharp-oracle
+
+repos:
+  - id: scrutor
+    name: Scrutor
+    upstream: https://github.com/khellang/Scrutor.git
+    pinned_commit: 7f315dab5b0f7134a6be58941db1da8c904507e2
+    workspace: repos/scrutor
+    source_dir: src/Scrutor
+    library_project: src/Scrutor/Scrutor.csproj
+    hidden_test_project: test/Scrutor.Tests/Scrutor.Tests.csproj
+    test_dir: test/Scrutor.Tests
+    spec: spec/scrutor.md
+    spec_source: README.md
+    gherkin: spec/gherkin/scrutor
+    specs:
+      project: test/scrutor/Scrutor.Specs/Scrutor.Specs.csproj
+      dir: test/scrutor/Scrutor.Specs
+      features_dir: test/scrutor/Scrutor.Specs/Features
+      scenarios_dir: test/scrutor/Scrutor.Specs/Scenarios
+      root_namespace: Scrutor.Specs
+      scenarios_namespace: Scrutor.Specs.Scenarios
+      oracle_test_namespace: Scrutor.Tests
+      library_project_ref: ../../../repos/scrutor/src/Scrutor/Scrutor.csproj
+      scenario_renames:
+        ServiceCollectionExtensions.cs: ScenarioCollectionExtensions.cs
+      scenario_excludes:
+        - GlobalUsings.cs
+      harness:
+        implementation_path_segments: [repos, scrutor, src, Scrutor]
+        readme_example_classes:
+          examples: [ScanningTests]
+          decoration: [DecorationTests]
+
+  - id: mediatr
+    name: MediatR
+    upstream: https://github.com/LuckyPennySoftware/MediatR.git
+    pinned_commit: 82852933fc6f62c513c43bde41fe70400584881f
+    skeleton_no_warn: CS0169
+    workspace: repos/mediatr
+    source_dir: src/MediatR
+    library_project: src/MediatR/MediatR.csproj
+    hidden_test_project: test/MediatR.Tests/MediatR.Tests.csproj
+    test_dir: test/MediatR.Tests
+    spec: spec/mediatr.md
+    spec_source: README.md
+    gherkin: spec/gherkin/mediatr
+    specs:
+      project: test/mediatr/MediatR.Specs/MediatR.Specs.csproj
+      dir: test/mediatr/MediatR.Specs
+      features_dir: test/mediatr/MediatR.Specs/Features
+      scenarios_dir: test/mediatr/MediatR.Specs/Scenarios
+      root_namespace: MediatR.Specs
+      scenarios_namespace: MediatR.Specs.Scenarios
+      oracle_test_namespace: MediatR.Tests
+      library_project_ref: ../../../repos/mediatr/src/MediatR/MediatR.csproj
+      scenario_excludes:
+        - GlobalUsings.cs
+        - ServiceFactoryTests.cs
+      scenario_exclude_paths:
+        - Licensing
+      scenarios_namespace_rewrites:
+        - from: MediatR.Extensions.Microsoft.DependencyInjection.Tests
+          to: MediatR.Specs.Scenarios.MicrosoftExtensionsDI
+        - from: MediatR.Tests.MicrosoftExtensionsDI
+          to: MediatR.Specs.Scenarios.MicrosoftExtensionsDI
+        - from: MediatR.Tests
+          to: MediatR.Specs.Scenarios
+      harness:
+        implementation_path_segments: [repos, mediatr, src, MediatR]
+        readme_example_classes:
+          examples: [SendTests, PublishTests]
+          pipeline: [PipelineTests]
+
+  - id: polly
+    name: Polly
+    upstream: https://github.com/App-vNext/Polly.git
+    pinned_commit: 987b20749615eb5094ef11e5bc61c7903273446b
+    sdk_version_override: "10.0.100"
+    add_specs_internals_visible_to: true
+    workspace: repos/polly
+    source_dir: src/Polly.Core
+    library_project: src/Polly.Core/Polly.Core.csproj
+    hidden_test_project: test/Polly.Core.Tests/Polly.Core.Tests.csproj
+    test_dir: test/Polly.Core.Tests
+    spec: spec/polly.md
+    spec_source: README.md
+    gherkin: spec/gherkin/polly
+    specs:
+      project: test/polly/Polly.Specs/Polly.Specs.csproj
+      dir: test/polly/Polly.Specs
+      features_dir: test/polly/Polly.Specs/Features
+      scenarios_dir: test/polly/Polly.Specs/Scenarios
+      root_namespace: Polly.Specs
+      scenarios_namespace: Polly.Specs.Scenarios
+      oracle_test_namespace: Polly.Core.Tests
+      library_project_ref: ../../../repos/polly/src/Polly.Core/Polly.Core.csproj
+      scenario_excludes:
+        - GlobalUsings.cs
+      scenarios_namespace_rewrites:
+        - from: Polly.Core.Tests
+          to: Polly.Specs.Scenarios
+      test_support:
+        - oracle_path: test/Polly.TestUtils
+          workspace_path: test/polly/Polly.Specs/Support/Polly.TestUtils
+        - oracle_path: test/Polly.Core.Tests/Helpers
+          workspace_path: test/polly/Polly.Specs/Scenarios/Helpers
+        - oracle_path: test/Shared
+          workspace_path: test/polly/Polly.Specs/Support/Shared
+      harness:
+        implementation_path_segments: [repos, polly, src, Polly.Core]
+        readme_example_classes:
+          retry: [ResiliencePipelineBuilderTests]
+          circuit-breaker: [ResiliencePipelineBuilderTests]
+          fallback: [ResiliencePipelineBuilderTests]
